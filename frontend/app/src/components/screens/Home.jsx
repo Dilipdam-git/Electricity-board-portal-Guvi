@@ -16,7 +16,6 @@ function Home() {
   const [searchQuery, setSearchQuery] = useState("");
 
 useEffect(() => {
-   
     fetchData();
   }, [currentPage, startDate, endDate, searchQuery]);
 
@@ -100,7 +99,6 @@ const fetchData = async () => {
       console.error("Authentication token not found.");
       return;
     }
-
     const response = await api.get(url, {
       headers: {
         Authorization: `Bearer ${userData.token}`,

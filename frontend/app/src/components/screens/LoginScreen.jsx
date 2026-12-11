@@ -1,10 +1,9 @@
 
 import React, { useState } from "react";
 import { Form, Button, Alert } from "react-bootstrap";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { startSessionTimer } from "../../api/axiosConfig";
-
+import api from "../../api/axiosConfig";
 function LoginScreen() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -20,7 +19,7 @@ function LoginScreen() {
     setLoading(true);
 
     try {
-      const response = await axios.post("/api/auth/login", {
+      const response = await api.post("/api/auth/login", {
         username,
         password,
       });
